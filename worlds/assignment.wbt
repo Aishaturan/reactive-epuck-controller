@@ -1,0 +1,56 @@
+#VRML_SIM R2023b utf8
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  basicTimeStep 32
+}
+
+Viewpoint {
+  orientation 0.57735 -0.57735 -0.57735 2.0944
+  position 0 3.8 3.8
+}
+
+TexturedBackground { }
+TexturedBackgroundLight { }
+
+RectangleArena {
+  floorSize 3 3
+  wallHeight 0.12
+  wallThickness 0.04
+  floorTileSize 0.25
+}
+
+Solid {
+  translation 0 0.08 0.72
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.18 0.12
+        roughness 0.7
+      }
+      geometry Box { size 0.45 0.16 0.18 }
+    }
+  ]
+  boundingObject Box { size 0.45 0.16 0.18 }
+}
+
+Solid {
+  translation 0 0.08 -0.72
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.12 0.30 0.82
+        roughness 0.7
+      }
+      geometry Box { size 0.45 0.16 0.18 }
+    }
+  ]
+  boundingObject Box { size 0.45 0.16 0.18 }
+}
+
+E-puck {
+  translation 0 0.035 0
+  rotation 0 1 0 0
+  controller "reactive_controller"
+}
